@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rahaf | Executive Assistant Portfolio</title>
+  <style>
+    :root {
+      --bg: #f6faf8;
+      --card: #ffffff;
+      --text: #1f2a24;
+      --muted: #5f6f66;
+      --line: #dfe8e2;
+      --accent: #2d8f6f;
+      --accent-dark: #216f56;
+      --soft: #eaf5f0;
+      --shadow: 0 10px 30px rgba(24, 46, 35, 0.08);
+      --radius: 22px;
+      --radius-sm: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #f8fbf9 0%, #f3f8f5 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248, 251, 249, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(223, 232, 226, 0.8);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 70px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .side-card,
+    .section-card,
+    .dashboard-card,
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -70px;
+      top: -70px;
+      background: radial-gradient(circle, rgba(45,143,111,0.13), rgba(45,143,111,0));
+      border-radius: 50%;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--soft);
+      padding: 8px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.1rem, 5vw, 3.5rem);
+      line-height: 1.06;
+    }
+
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 700px;
+      margin-bottom: 22px;
+    }
+
+    .hero-text {
+      color: var(--muted);
+      max-width: 700px;
+      margin-bottom: 28px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--text);
+    }
+
+    .side-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .side-card {
+      padding: 22px;
+    }
+
+    .side-card h3 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+    }
+
+    .mini-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .mini-list li {
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--line);
+      color: var(--muted);
+    }
+
+    .mini-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    section {
+      padding: 18px 0 36px;
+    }
+
+    .section-heading {
+      margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 8px;
+      font-size: 1.7rem;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .section-card {
+      padding: 28px;
+    }
+
+    .about-text {
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+
+    .fit-grid,
+    .skills-grid,
+    .mindset-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .fit-item,
+    .skill-item,
+    .mindset-item {
+      background: #fcfefd;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fit-item:hover,
+    .skill-item:hover,
+    .mindset-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(24, 46, 35, 0.08);
+    }
+
+    .fit-item h3,
+    .mindset-item h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+
+    .fit-item p,
+    .mindset-item p,
+    .skill-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 14px;
+      align-items: start;
+      background: #fcfefd;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .time {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .timeline-item h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .dashboard-card {
+      padding: 26px;
+    }
+
+    .dashboard-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .dashboard-input {
+      width: 100%;
+      padding: 14px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .dashboard-input:focus {
+      border-color: var(--accent);
+    }
+
+    .add-btn {
+      border: none;
+      background: var(--accent);
+      color: white;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .task-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .task-item {
+      background: #fcfefd;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .task-text {
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .task-text.done {
+      text-decoration: line-through;
+      color: #8a9891;
+    }
+
+    .task-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .small-btn {
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .small-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .stat {
+      background: var(--soft);
+      color: var(--accent-dark);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .skills-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .skill-item {
+      text-align: center;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .skill-item span {
+      display: block;
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-card {
+      padding: 28px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .contact-item {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      background: #fcfefd;
+    }
+
+    .contact-item h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .contact-item p,
+    .contact-item a {
+      margin: 0;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .footer {
+      padding: 12px 0 50px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.16s; }
+    .delay-3 { animation-delay: 0.24s; }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .fit-grid,
+      .skills-grid,
+      .mindset-grid,
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-grid,
+      .fit-grid,
+      .skills-grid,
+      .mindset-grid,
+      .contact-grid,
+      .dashboard-top {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 36px;
+      }
+
+      .hero-card,
+      .section-card,
+      .dashboard-card,
+      .contact-card,
+      .side-card {
+        padding: 22px;
+      }
+
+      .task-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .task-actions {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">Rahaf<span> Portfolio</span></div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#fit">Why YOUMNA</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-card fade-up">
+        <div class="eyebrow">Executive Assistant Candidate</div>
+        <h1>Rahaf</h1>
+        <p class="subtitle">
+          Productivity-Focused, Organized, Reliable, and Proactive.
+        </p>
+        <p class="hero-text">
+          I am a Computer Engineering student with a strong interest in organization,
+          workflow clarity, digital tools, and helping others work more effectively.
+          I enjoy turning scattered tasks into clear systems, structured follow-up,
+          and practical support that reduces pressure and saves time.
+        </p>
+        <div class="buttons">
+          <a href="#workflow" class="btn btn-primary">View My Workflow</a>
+          <a href="#contact" class="btn btn-secondary">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="side-stack">
+        <div class="side-card fade-up delay-1">
+          <h3>What I Bring</h3>
+          <ul class="mini-list">
+            <li>Clear organization and task prioritization</li>
+            <li>Professional communication and follow-up</li>
+            <li>Strong attention to detail</li>
+            <li>Comfort with digital tools and structured systems</li>
+          </ul>
+        </div>
+
+        <div class="side-card fade-up delay-2">
+          <h3>Mindset</h3>
+          <ul class="mini-list">
+            <li>I like clarity over confusion</li>
+            <li>I value time and efficient workflows</li>
+            <li>I learn quickly and adapt fast</li>
+            <li>I aim to support leaders with consistency</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="container">
+        <div class="section-heading fade-up">
+          <h2>About Me</h2>
+          <p>A short introduction to how I think and work.</p>
+        </div>
+        <div class="section-card fade-up delay-1">
+          <p class="about-text">
+            I am passionate about productivity, organization, and building simple systems
+            that make work easier to manage. What draws me to executive support is not only
+            completing tasks, but helping create structure, momentum, and clarity for others.
+            I enjoy planning, tracking details, keeping priorities visible, and making sure
+            important actions do not get lost. My technical background has also made me more
+            comfortable with tools, workflows, and learning new systems quickly.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="fit">
+      <div class="container">
+        <div class="section-heading fade-up">
+          <h2>Why I Fit YOUMNA</h2>
+          <p>These are the strengths I would bring to a productivity-focused environment.</p>
+        </div>
+        <div class="fit-grid">
+          <div class="fit-item fade-up">
+            <h3>Structure and Time Matter to Me</h3>
+            <p>
+              I naturally think in terms of priorities, sequencing, and reducing wasted time.
+            </p>
+          </div>
+          <div class="fit-item fade-up delay-1">
+            <h3>I Like Helping Others Stay Organized</h3>
+            <p>
+              I enjoy making plans clearer, tasks easier to track, and work more manageable.
+            </p>
+          </div>
+          <div class="fit-item fade-up delay-2">
+            <h3>I Learn Tools Quickly</h3>
+            <p>
+              My background in technology helps me adapt fast to digital systems and workflows.
+            </p>
+          </div>
+          <div class="fit-item fade-up delay-3">
+            <h3>I Value Clear Communication</h3>
+            <p>
+              I understand that reliable support depends on clarity, consistency, and follow-through.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="container">
+        <div class="section-heading fade-up">
+          <h2>Sample Executive Assistant Workflow</h2>
+          <p>A simple example of how I would approach a productive and organized workday.</p>
+        </div>
+        <div class="section-card fade-up delay-1">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="time">08:00 AM</div>
+              <div>
+                <h3>Review Priorities</h3>
+                <p>Check messages, identify urgent items, and organize tasks by importance.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="time">10:00 AM</div>
+              <div>
+                <h3>Calendar and Coordination</h3>
+                <p>Confirm meetings, note action items, and keep the day structured and realistic.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="time">01:00 PM</div>
+              <div>
+                <h3>Follow-Up and Progress Tracking</h3>
+                <p>Make sure open tasks are moving, details are not missed, and next steps are visible.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="time">04:00 PM</div>
+              <div>
+                <h3>Summary and Preparation</h3>
+                <p>Review what was completed, flag what remains, and prepare for the next day clearly.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard">
+      <div class="container">
+        <div class="section-heading fade-up">
+          <h2>Productivity Dashboard Demo</h2>
+          <p>A small interactive example that reflects practical task organization.</p>
+        </div>
+        <div class="dashboard-card fade-up delay-1">
+          <div class="dashboard-top">
+            <input
+              id="taskInput"
+              class="dashboard-input"
+              type="text"
+              placeholder="Add a task, for example: Follow up on meeting notes"
+            />
+            <button class="add-btn" onclick="addTask()">Add Task</button>
+          </div>
+
+          <div id="taskList" class="task-list"></div>
+
+          <div class="stats">
+            <div class="stat">Total Tasks: <span id="totalTasks">0</span></div>
+            <div class="stat">Completed: <span id="completedTasks">0</span></div>
+            <div class="stat">Pending: <span id="pendingTasks">0</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading fade-up">
+          <h2>Core Skills</h2>
+          <p>The strengths I aim to develop and apply professionally.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-item fade-up"><span>⏱️</span>Time Management</div>
+          <div class="skill-item fade-up delay-1"><span>💬</span>Communication</div>
+          <div class="skill-item fade-up delay-2"><span>🗂️</span>Organization</div>
+          <div class="skill-item fade-up delay-3"><span>📌</span>Follow-Up</div>
+          <div class="skill-item fade-up"><span>🔍</span>Attention to Detail</div>
+          <div class="skill-item fade-up delay-1"><span>🧩</span>Problem Solving</div>
+          <div class="skill-item fade-up delay-2"><span>💻</span>Digital Tools</div>
+          <div class="skill-item fade-up delay-3"><span>✍️</span>Professional Writing</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mindset">
+      <div class="container">
+        <div class="section-heading fade-up">
+          <h2>Professional Mindset</h2>
+          <p>How I think about support, clarity, and responsibility.</p>
+        </div>
+        <div class="mindset-grid">
+          <div class="mindset-item fade-up">
+            <h3>Prepared, Not Passive</h3>
+            <p>I aim to understand needs early, organize information clearly, and reduce friction.</p>
+          </div>
+          <div class="mindset-item fade-up delay-1">
+            <h3>Support Creates Momentum</h3>
+            <p>I believe strong support helps leaders focus better, decide faster, and move with confidence.</p>
+          </div>
+          <div class="mindset-item fade-up delay-2">
+            <h3>Clarity Over Confusion</h3>
+            <p>My goal is always to make tasks, priorities, and next steps easier to understand.</p>
+          </div>
+          <div class="mindset-item fade-up delay-3">
+            <h3>Reliable Follow-Through</h3>
+            <p>I care about consistency, accountability, and making sure important details are not missed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading fade-up">
+          <h2>Contact</h2>
+          <p>I would be happy to connect and share more about my motivation and potential fit.</p>
+        </div>
+        <div class="contact-card fade-up delay-1">
+          <div class="contact-grid">
+            <div class="contact-item">
+              <h3>Email</h3>
+              <p>rahaframialmasri@gmail.com</p>
+            </div>
+            <div class="contact-item">
+              <h3>LinkedIn</h3>
+              <a href="#">https://www.linkedin.com/in/rahaf-almasri-10a1a6360/</a>
+            </div>
+            <div class="contact-item">
+              <h3>GitHub / Portfolio</h3>
+              <a href="#">https://github.com/almassrirahaf117-droid</a>
+            </div>
+          </div>
+          <p style="margin-top: 18px; color: var(--muted);">
+            Thank you for visiting my page. I would appreciate the opportunity to be considered and to grow in a role where organization, support, and productivity truly matter.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer">
+    Built as a simple one-file portfolio presentation.
+  </div>
+
+  <script>
+    const taskInput = document.getElementById("taskInput");
+    const taskList = document.getElementById("taskList");
+    const totalTasks = document.getElementById("totalTasks");
+    const completedTasks = document.getElementById("completedTasks");
+    const pendingTasks = document.getElementById("pendingTasks");
+
+    const starterTasks = [
+      { text: "Review daily priorities", done: false },
+      { text: "Draft follow-up message", done: false },
+      { text: "Prepare end-of-day summary", done: false }
+    ];
+
+    let tasks = [...starterTasks];
+
+    function renderTasks() {
+      taskList.innerHTML = "";
+
+      tasks.forEach((task, index) => {
+        const item = document.createElement("div");
+        item.className = "task-item";
+
+        const left = document.createElement("div");
+        left.className = "task-left";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.done;
+        checkbox.onchange = () => toggleTask(index);
+
+        const text = document.createElement("div");
+        text.className = "task-text" + (task.done ? " done" : "");
+        text.textContent = task.text;
+
+        left.appendChild(checkbox);
+        left.appendChild(text);
+
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+
+        const completeBtn = document.createElement("button");
+        completeBtn.className = "small-btn";
+        completeBtn.textContent = task.done ? "Undo" : "Complete";
+        completeBtn.onclick = () => toggleTask(index);
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.className = "small-btn";
+        deleteBtn.textContent = "Delete";
+        deleteBtn.onclick = () => deleteTask(index);
+
+        actions.appendChild(completeBtn);
+        actions.appendChild(deleteBtn);
+
+        item.appendChild(left);
+        item.appendChild(actions);
+        taskList.appendChild(item);
+      });
+
+      updateStats();
+    }
+
+    function updateStats() {
+      const total = tasks.length;
+      const completed = tasks.filter(task => task.done).length;
+      const pending = total - completed;
+
+      totalTasks.textContent = total;
+      completedTasks.textContent = completed;
+      pendingTasks.textContent = pending;
+    }
+
+    function addTask() {
+      const value = taskInput.value.trim();
+      if (!value) return;
+
+      tasks.unshift({ text: value, done: false });
+      taskInput.value = "";
+      renderTasks();
+    }
+
+    function toggleTask(index) {
+      tasks[index].done = !tasks[index].done;
+      renderTasks();
+    }
+
+    function deleteTask(index) {
+      tasks.splice(index, 1);
+      renderTasks();
+    }
+
+    taskInput.addEventListener("keypress", function(event) {
+      if (event.key === "Enter") {
+        addTask();
+      }
+    });
+
+    renderTasks();
+  </script>
+</body>
+</html>
